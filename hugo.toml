@@ -132,7 +132,14 @@ enableRobotsTXT = true
 
 [security]
   [security.http]
-    mediaTypes = ['^application/json$', '^application/json;\s?charset=[uU][tT][fF]-8$', '^application/sparql-results\+json;\s?charset=[uU][tT][fF]-8$']
+    mediaTypes = [
+      '^application/json$',
+      '^application/json;\s?charset=[uU][tT][fF]-8$',
+      '^application/ld\+json$',
+      '^application/ld\+json;\s?charset=[uU][tT][fF]-8$',
+      '^application/sparql-results\+json$',
+      '^application/sparql-results\+json;\s?charset=[uU][tT][fF]-8$'
+    ]
 
 [params.robots]
   llmsTXT = true
