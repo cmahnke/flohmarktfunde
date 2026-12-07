@@ -5,11 +5,20 @@ tags:
 - Lampe
 params:
   tumblr_url: https://flohmarktfunde.tumblr.com/post/131738955363/objekt-lampe-beschreibung-lorem-ipsum-ort
+  geojson:
+    coordinates: [9.9465018, 51.5239788]
 outputs:
 - html
 - iiif-manifest
 resources:
 - src: tumblr_nwnzypWLc31tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Königsberger Straße"]
 ---
  {{< figure src="tumblr_nwnzypWLc31tfawupo1_1280.jpg" >}}  
 

@@ -9,6 +9,17 @@ outputs:
 resources:
 - src: img001.jpg
 - src: img002.jpg
+description: "Ein Teil einer Schrift"
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Kaufpark Flohmarkt"]
+params:
+  geojson:
+    coordinates: [9.8809882, 51.5291443]
 ---
  {{< figure src="img001.jpg" >}}  
  {{< figure src="img002.jpg" >}}  

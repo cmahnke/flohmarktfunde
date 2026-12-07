@@ -10,6 +10,17 @@ outputs:
 resources:
 - src: img_1899.jpg
 - src: img_1898.jpg
+description: "A kitschy mocha service from ***North Korea (!)***"
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      en: ["Kaufpark Flohmarkt"]
+params:
+  geojson:
+    coordinates: [9.8809882, 51.5291443]
 ---
  {{< figure src="img_1899.jpg" >}}
  {{< figure src="img_1898.jpg" >}}

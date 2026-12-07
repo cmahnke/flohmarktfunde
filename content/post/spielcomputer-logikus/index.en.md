@@ -9,6 +9,17 @@ outputs:
 - iiif-manifest
 resources:
 - src: IMG_1791.jpg
+description: "A \"computer\" that gets by without ICs - from 1969!"
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      en: ["Kaufpark Flohmarkt"]
+params:
+  geojson:
+    coordinates: [9.8809882, 51.5291443]
 ---
  {{< figure src="IMG_1791.jpg" >}}  
 

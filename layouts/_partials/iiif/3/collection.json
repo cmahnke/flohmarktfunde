@@ -1,0 +1,93 @@
+{{- /*
+  Site override of projektemacher-base/layouts/_partials/iiif/3/collection.json:
+  Hugo's pipe reverses argument order and merge keeps the last argument's
+  values, so the theme version silently kept the plain @context string when
+  adding navPlace. The navPlace extension requires the extension context to be
+  listed first. Remove this override once the theme merges the fix.
+*/ -}}
+{{- $debug := partialCached "functions/debug/enabled.html" . -}}
+{{- $manifest := "manifest.json" -}}
+{{- $iiifPages := slice -}}
+{{- range . -}}
+  {{- $page := . -}}
+  {{- $formats := slice -}}
+  {{- if not (isset .Params "outputs") -}}
+    {{- if $debug -}}
+      {{- warnf "[iiif/3/collection.json] Skipping %s since no explicit output is set" .RelPermalink -}}
+    {{- end -}}
+    {{- continue -}}
+  {{/* This is needed to rendering of collections for tag pages */}}
+  {{- else if reflect.IsSlice .Params.outputs -}}
+    {{- if or (in .Params.outputs "iiif") -}}
+      {{- $iiifPages = $iiifPages | append $page -}}
+      {{- $formats = $formats | append $formats -}}
+    {{- else if (in .Params.outputs "iiif-manifest") -}}
+      {{- $iiifPages = $iiifPages | append $page -}}
+      {{- $formats = $formats | append $formats -}}
+    {{- end -}}
+    {{ range .OutputFormats -}}
+      {{- if or (eq .Name "iiif") (eq .Name "iiif-manifest") -}}
+        {{- if not (in $formats .Name) -}}
+          {{- $iiifPages = $iiifPages | append $page -}}
+          {{- break -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or (eq 0 (len $iiifPages)) (ne "page.Pages" (printf "%T" $iiifPages)) -}}
+  {{- if $debug -}}
+    {{- warnf "[iiif/3/collection.json] Skipping generation of IIIF collection since given pages don't contain manifest sources - certainly called via layouts/_default/term.iiif-collection.json" -}}
+  {{- end -}}
+{{- else -}}
+  {{- $iiifPages = ($iiifPages | uniq).ByDate.Reverse  -}}
+  {{- $collection := dict "@context" "http://iiif.io/api/presentation/3/context.json" "id" (printf "%s%s" site.BaseURL "collection.json") "type" "Collection" -}}
+  {{- $label := dict site.Language.Lang (slice site.Title) -}}
+  {{- if hugo.IsMultilingual -}}
+    {{- $translations := where site.Home.AllTranslations ".Lang" "!=" site.Language.Lang -}}
+    {{- range $translations -}}
+      {{- $label = $label | merge (dict .Lang (slice .Name)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $collection = merge $collection (dict "label" $label) -}}
+  {{- $items := slice -}}
+  {{- $navPlaceEntries := slice -}}
+  {{- range $i, $iiifPage := $iiifPages -}}
+    {{- $manifest = "manifest.json" -}}
+    {{- with $iiifPage.Params.iiif.manifest -}}
+      {{- $manifest = path.Base . -}}
+    {{- end -}}
+    {{- $labelValue := $iiifPage.Title -}}
+    {{- if templates.Exists "partials/iiif/3/place-label.json" -}}
+      {{- $labelValue = partial "iiif/3/place-label.json" $iiifPage -}}
+    {{- end -}}
+    {{- $label := dict site.Language.Lang (slice $labelValue) -}}
+    {{- if hugo.IsMultilingual -}}
+      {{- if $iiifPage.IsTranslated -}}
+        {{- range $iiifPage.Translations -}}
+          {{- $translationLabel := .Title -}}
+          {{- if templates.Exists "partials/iiif/3/place-label.json" -}}
+            {{- $translationLabel = partial "iiif/3/place-label.json" . -}}
+          {{- end -}}
+          {{- $label = $label | merge (dict .Lang (slice $translationLabel)) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $thumbnails := partial "iiif/3/thumbnail.json" $iiifPage -}}
+    {{- $manifestId := printf "%s%s/%s" site.BaseURL (strings.Substr $iiifPage.Path 1) $manifest -}}
+    {{- if reflect.IsMap $iiifPage.Params.geojson -}}
+      {{- $navPlaceEntries = $navPlaceEntries | append (dict "page" $iiifPage "id" $manifestId) -}}
+    {{- end -}}
+    {{- $item := dict "id" $manifestId "type" "Manifest" "label" $label "thumbnail" $thumbnails -}}
+    {{- $items = $items | append $item -}}
+  {{- end -}}
+  {{- $collection = $collection | merge (dict "items" $items) -}}
+  {{- /* navPlace extension (Presentation 3 only), the partial returns nil without geo members */ -}}
+  {{- $navPlace := partial "iiif/3/navplace-collection.json" (dict "id" (index $collection "id") "entries" $navPlaceEntries) -}}
+  {{- with $navPlace -}}
+    {{- /* The navPlace context has to be listed before the Presentation context.
+           The new dict comes last because merge keeps the last argument's values. */ -}}
+    {{- $collection = merge $collection (dict "@context" (slice "http://iiif.io/api/extension/navplace/context.json" "http://iiif.io/api/presentation/3/context.json") "navPlace" .) -}}
+  {{- end -}}
+  {{- $collection | jsonify -}}
+{{- end -}}

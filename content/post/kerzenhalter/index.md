@@ -6,11 +6,20 @@ tags:
 - Metall
 params:
   tumblr_url: https://flohmarktfunde.tumblr.com/post/131682186213/objekt-kerzenhalter-beschreibung-lorem-ipsum
+  geojson:
+    coordinates: [9.8809882, 51.5291443]
 outputs:
 - html
 - iiif-manifest
 resources:
 - src: tumblr_nwmhj8tcIR1tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Kauf Park Flohmarkt"]
 ---
  {{< figure src="tumblr_nwmhj8tcIR1tfawupo1_1280.jpg" >}}  
 

@@ -10,6 +10,7 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_nwn8671cyj1tfawupo1_1280.jpg
+description: "Fürstenberg"
 ---
  {{< figure src="tumblr_nwn8671cyj1tfawupo1_1280.jpg" >}}  
 

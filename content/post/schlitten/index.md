@@ -8,6 +8,14 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_nwn526bIAR1tfawupo1_1280.jpg
+description: "Falls es im Freundeskreis Nachwuchs gibt, sollte man vorbereitet sein."
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Sperrmüll"]
 ---
  {{< figure src="tumblr_nwn526bIAR1tfawupo1_1280.jpg" >}}  
 

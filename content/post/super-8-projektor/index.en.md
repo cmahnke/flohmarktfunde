@@ -10,6 +10,13 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_nwo05ccCxf1tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      en: ["eBay Kleinanzeigen"]
 ---
  {{< figure src="tumblr_nwo05ccCxf1tfawupo1_1280.jpg" >}}  
 

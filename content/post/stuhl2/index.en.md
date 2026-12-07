@@ -11,6 +11,13 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_nx8f4ryX9J1tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      en: ["Bulk waste"]
 ---
  {{< figure src="tumblr_nx8f4ryX9J1tfawupo1_1280.jpg" >}}  
 

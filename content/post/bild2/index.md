@@ -10,6 +10,13 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_o0sf0i7BDQ1tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Gebrauchtwarenbörse Neustadt"]
 ---
  {{< figure src="tumblr_o0sf0i7BDQ1tfawupo1_1280.jpg" >}}  
 

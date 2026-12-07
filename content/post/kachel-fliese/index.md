@@ -10,6 +10,13 @@ outputs:
 - iiif-manifest
 resources:
 - src: tumblr_nxpaj5ntC81tfawupo1_1280.jpg
+iiif:
+  metadata:
+  - label:
+      de: ["Ort"]
+      en: ["Location"]
+    value:
+      de: ["Dachbodenfund"]
 ---
  {{< figure src="tumblr_nxpaj5ntC81tfawupo1_1280.jpg" >}}  
 
