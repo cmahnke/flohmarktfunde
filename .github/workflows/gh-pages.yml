@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: 0.172.4
+  HUGO_VERSION: 0.173.0
   DEPENDENCY_MANAGER: npm
 
 jobs:
